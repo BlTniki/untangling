@@ -46,7 +46,7 @@ function init() {
 
 
     console.debug("Init game");
-    const gameState = initDelaunatorPlanarGraph(config);
+    const gameState = initPlanarGraph(config);
     gameState.gameTimer.outputState = (output => document.getElementById("textOutput").textContent = output);
     const logInput = (eventType, e, mouseC, mouseP) => {
         console.debug(
