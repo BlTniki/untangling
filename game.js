@@ -204,8 +204,8 @@ function edgesIntersect(e1, e2) {
 
 
 function isVertexHit(x, y, hitZone, vertex) {
-    return (x - hitZone.vertical <= vertex.x && vertex.x <= x + hitZone.vertical)
-            && (y - hitZone.horizontal <= vertex.y && vertex.y <= y + hitZone.horizontal)
+    // console.debug(`${(x - vertex.x)**2 + (y - vertex.y)**2} <= ${vertex.hitboxRadius**2}`);
+    return (x - vertex.x)**2 + (y - vertex.y)**2 <= vertex.hitboxRadius**2;
 }
 
 function initDelaunatorPlanarGraph(gameConfig) {
@@ -290,10 +290,10 @@ function initDelaunatorPlanarGraph(gameConfig) {
 
 
 function initManualGraph(gameConfig) {
-    var v1 = new Vertex(-0.5, -0.5, gameConfig.vertexRadius);
-    var v2 = new Vertex(-0.5, 0.5, gameConfig.vertexRadius);
-    var v3 = new Vertex(0.5, -0.5, gameConfig.vertexRadius);
-    var v4 = new Vertex(0.5, 0.5, gameConfig.vertexRadius);
+    var v1 = new Vertex(-0.5, -0.5, gameConfig.hitboxRadius);
+    var v2 = new Vertex(-0.5, 0.5,  gameConfig.hitboxRadius);
+    var v3 = new Vertex(0.5, -0.5,  gameConfig.hitboxRadius);
+    var v4 = new Vertex(0.5, 0.5,   gameConfig.hitboxRadius);
     v1.neighbors = [v2, v3, v4];
     v2.neighbors = [v1, v3, v4];
     v3.neighbors = [v1, v2, v4];
@@ -312,6 +312,8 @@ function initManualGraph(gameConfig) {
     return new GameState(vertices, edges)
 }
 
+
+
 function initPlanarGraph(gameConfig) {
-    return initDelaunatorPlanarGraph(gameConfig);
+    return initManualGraph(gameConfig);
 }

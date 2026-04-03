@@ -1,6 +1,6 @@
 config = {
     verticesCount: 20,
-    vertexRadius: 10,
+    vertexRadius: 20,
     basicVertexColor: 'rgb(0, 80, 177)',
     highlightedVertexColor: 'rgb(177, 0, 0)',
     edgeWidth: 2,
@@ -36,9 +36,10 @@ function buildGameLoop(gameState, scene) {
 function init() {
     console.debug("Init game scene");
     const canvas = document.querySelector('canvas');
+
     window.onresize = function() {
-        canvas.width = innerWidth;
-        canvas.height = innerHeight;
+        canvas.width = canvas.getBoundingClientRect().width;
+        canvas.height = canvas.getBoundingClientRect().height;
     }
 
     const scene = new Scene(canvas, config);
@@ -46,7 +47,19 @@ function init() {
 
 
     console.debug("Init game");
-    const gameState = initPlanarGraph(config);
+    // преобразуем для хитбокса
+    var hitboxRadius = scene.CanvasToPlane(
+        canvas.width / 2 + config.vertexRadius,
+        canvas.height / 2
+    ).x * 1.2
+
+    gameConfig = {
+        verticesCount: config.verticesCount,
+        hitboxRadius: hitboxRadius
+    }
+
+
+    const gameState = initPlanarGraph(gameConfig);
     gameState.gameTimer.outputState = (output => document.getElementById("textOutput").textContent = output);
     const logInput = (eventType, e, mouseC, mouseP) => {
         console.debug(
