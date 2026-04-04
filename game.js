@@ -136,8 +136,8 @@ class GameState {
     }
 
 
-    selectVertices(mouseP, hitZone) {
-        const touchedVertex = this.vertices.filter(v => isVertexHit(mouseP.x, mouseP.y, hitZone, v))[0];
+    selectVertices(mouseP, hitbox) {
+        const touchedVertex = this.vertices.filter(v => isVertexHit(mouseP.x, mouseP.y, hitbox, v))[0];
         if (touchedVertex) {
             this.selectedVertices.push(touchedVertex);
         }
@@ -202,10 +202,14 @@ function edgesIntersect(e1, e2) {
     return t > EPS && t < 1 - EPS && u > EPS && u < 1 - EPS;
 }
 
+/*
+ * По сути задачка определения является ли точка внутри круга
+ * Круг тут это куда было пользовательское нажатие
+ * Где xy это координаты нажатия, а hitbox это радиус круга
+*/
+function isVertexHit(x, y, hitbox, vertex) {
 
-function isVertexHit(x, y, hitZone, vertex) {
-    // console.debug(`${(x - vertex.x)**2 + (y - vertex.y)**2} <= ${vertex.hitboxRadius**2}`);
-    return (x - vertex.x)**2 + (y - vertex.y)**2 <= vertex.hitboxRadius**2;
+    return (vertex.x - x)**2 + (vertex.y - y)**2 <= hitbox**2;
 }
 
 function initDelaunatorPlanarGraph(gameConfig) {

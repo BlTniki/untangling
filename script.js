@@ -69,10 +69,10 @@ function init() {
     canvas.addEventListener('mousedown', (e) => {
         const mouseC = scene.WindowToCanvas(e.clientX, e.clientY);
         const mouseP = scene.CanvasToPlane(mouseC.x, mouseC.y);
-        const hitZone = scene.HitRadiusOnPlane();
+        const hitbox = scene.HitRadiusOnPlane();
 
         logInput('mousedown', e, mouseC, mouseP);
-        gameState.selectVertices(mouseP, hitZone);
+        gameState.selectVertices(mouseP, hitbox);
     });
     canvas.addEventListener('mousemove', (e) => {
         const mouseC = scene.WindowToCanvas(e.clientX, e.clientY);
