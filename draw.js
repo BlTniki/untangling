@@ -99,9 +99,6 @@ class Scene {
 
 
             this.context.beginPath();
-            // black dot in center
-            this.context.arc(point.x, point.y, 1, 0, Math.PI*2);
-            this.context.fillStyle = 'rgb(0,0,0)';
 
             this.context.arc(point.x, point.y, this.sceneConfig.vertexRadius, 0, Math.PI*2);
             if (vertex.isHighlighted) {

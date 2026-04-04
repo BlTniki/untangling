@@ -1,6 +1,6 @@
 config = {
     verticesCount: 20,
-    vertexRadius: 20,
+    vertexRadius: 10,
     basicVertexColor: 'rgb(0, 80, 177)',
     highlightedVertexColor: 'rgb(177, 0, 0)',
     edgeWidth: 2,
@@ -47,19 +47,8 @@ function init() {
 
 
     console.debug("Init game");
-    // преобразуем для хитбокса
-    var hitboxRadius = scene.CanvasToPlane(
-        canvas.width / 2 + config.vertexRadius,
-        canvas.height / 2
-    ).x * 1.2
 
-    gameConfig = {
-        verticesCount: config.verticesCount,
-        hitboxRadius: hitboxRadius
-    }
-
-
-    const gameState = initPlanarGraph(gameConfig);
+    const gameState = initPlanarGraph(config);
     gameState.gameTimer.outputState = (output => document.getElementById("textOutput").textContent = output);
     const logInput = (eventType, e, mouseC, mouseP) => {
         console.debug(

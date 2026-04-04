@@ -3,7 +3,7 @@ if (!EPS) {
 }
 
 class Vertex {
-    constructor (x, y, hitboxRadius, neighbors=null) {
+    constructor (x, y, neighbors=null) {
         this.x = x;
         this.y = y;
         if (neighbors == null) {
@@ -11,7 +11,6 @@ class Vertex {
         } else {
             this.neighbors = neighbors;
         }
-        this.hitboxRadius = hitboxRadius
         this.isHighlighted = false;
     }
 }
@@ -213,7 +212,7 @@ function isVertexHit(x, y, hitbox, vertex) {
 }
 
 function initDelaunatorPlanarGraph(gameConfig) {
-    function generateDelaunatorPlanarGraph(vertexCount, hitboxRadius = 5) {
+    function generateDelaunatorPlanarGraph(vertexCount) {
         // Generate random vertices
         const vertices = [];
         const points = [];
@@ -222,7 +221,7 @@ function initDelaunatorPlanarGraph(gameConfig) {
             // Игровое поле -1, 1
             let x = (Math.random() * 2) - 1;
             let y = (Math.random() * 2) - 1;
-            const vertex = new Vertex(x, y, hitboxRadius);
+            const vertex = new Vertex(x, y);
             vertices.push(vertex);
             points.push([x, y]);
         }
@@ -294,10 +293,10 @@ function initDelaunatorPlanarGraph(gameConfig) {
 
 
 function initManualGraph(gameConfig) {
-    var v1 = new Vertex(-0.5, -0.5, gameConfig.hitboxRadius);
-    var v2 = new Vertex(-0.5, 0.5,  gameConfig.hitboxRadius);
-    var v3 = new Vertex(0.5, -0.5,  gameConfig.hitboxRadius);
-    var v4 = new Vertex(0.5, 0.5,   gameConfig.hitboxRadius);
+    var v1 = new Vertex(-0.5, -0.5);
+    var v2 = new Vertex(-0.5, 0.5);
+    var v3 = new Vertex(0.5, -0.5);
+    var v4 = new Vertex(0.5, 0.5);
     v1.neighbors = [v2, v3, v4];
     v2.neighbors = [v1, v3, v4];
     v3.neighbors = [v1, v2, v4];
@@ -319,5 +318,5 @@ function initManualGraph(gameConfig) {
 
 
 function initPlanarGraph(gameConfig) {
-    return initManualGraph(gameConfig);
+    return initDelaunatorPlanarGraph(gameConfig);
 }
