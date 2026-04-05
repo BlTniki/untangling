@@ -1,7 +1,7 @@
 // Алгоритмы Делоне
 var Untangling = Untangling || {};
 
-Untangling.Delaunay = (function() {
+Untangling.GraphUtils = (function() {
     function generateDelaunatorPlanarGraph(vertexCount) {
         // Generate random vertices
         const vertices = [];
@@ -107,9 +107,15 @@ Untangling.Delaunay = (function() {
     }
 
     function initPlanarGraph(gameConfig) {
-        return initDelaunatorPlanarGraph(gameConfig);
+        if (gameConfig.graphGeneratorName === "manual") {
+            return initManualGraph(gameConfig);
+        }
+        if (gameConfig.graphGeneratorName === "delaunator") {
+            return initDelaunatorPlanarGraph(gameConfig);
+        }
+        return initManualGraph(gameConfig);
     }
-    
+
     return {
         generateDelaunatorPlanarGraph: generateDelaunatorPlanarGraph,
         scatterVerticesRandomly: scatterVerticesRandomly,

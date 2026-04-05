@@ -34,47 +34,19 @@
 
         console.debug("Init game");
 
-        const gameState = Untangling.Delaunay.initPlanarGraph(Untangling.Config.GameConfig);
+        const gameState = Untangling.GraphUtils.initPlanarGraph(Untangling.Config.GameConfig);
         const controls = new Untangling.Controls();
         gameState.gameTimer.outputState = (output => controls.setOutputText(output));
 
-        const logInput = (eventType, e, mouseC, mouseP) => {
-            console.debug(
-                `Input "${eventType}": at window {x:${e.clientX}, y:${e.clientY}}, at canvas {x:${mouseC.x}, y:${mouseC.y}}, at plane {x:${mouseP.x}, y:${mouseP.y}}`
-            );
-        };
-
-        canvas.addEventListener('mousedown', (e) => {
-            const mouseC = scene.WindowToCanvas(e.clientX, e.clientY);
-            const mouseP = scene.CanvasToPlane(mouseC.x, mouseC.y);
-            const hitbox = scene.HitRadiusOnPlane();
-
-            logInput('mousedown', e, mouseC, mouseP);
-            gameState.selectVertices(mouseP, hitbox);
-        });
-
-        canvas.addEventListener('mousemove', (e) => {
-            const mouseC = scene.WindowToCanvas(e.clientX, e.clientY);
-            const mouseP = scene.CanvasToPlane(mouseC.x, mouseC.y);
-
-            logInput('mousemove', e, mouseC, mouseP);
-            gameState.moveSelectedVertices(mouseP)
-        });
-
-        canvas.addEventListener('mouseup', () => {
-            gameState.freeVertices();
-        });
-
-        canvas.addEventListener('mouseleave', () => {
-            gameState.freeVertices();
-        });
+        // Инициализация обработки событий мыши через Controls
+        controls.initMouseEvents(scene, gameState);
 
         console.debug("Game initiated");
 
         const loop = buildGameLoop(gameState, scene);
 
         console.debug("Starting the game...");
-        gameState.gameTimer.start(); 
+        gameState.gameTimer.start();
         loop();
     }
 
