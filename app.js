@@ -38,8 +38,9 @@
         const controls = new Untangling.Controls();
         gameState.gameTimer.outputState = (output => controls.setOutputText(output));
 
-        // Инициализация обработки событий мыши через Controls
+        // Инициализация обработки событий мыши и тач-событий через Controls
         controls.initMouseEvents(scene, gameState);
+        controls.initTouchEvents(scene, gameState);
 
         console.debug("Game initiated");
 
@@ -57,5 +58,8 @@
             Untangling.Config.GameConfig.verticesCount = controls.getVerticesCount();
             init();
         });
+
+        // Автоматически запускаем игру с настройками по умолчанию
+        init();
     });
 })();

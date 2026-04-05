@@ -4,11 +4,26 @@ body {
     height: 100vh;
     display: flex;
     flex-direction: column;
+    touch-action: manipulation; /* Улучшает отзывчивость на мобильных устройствах */
+    -webkit-touch-callout: none; /* Отключает вызов контекстного меню на iOS */
+    -webkit-user-select: none; /* Отключает выделение текста на iOS */
+    user-select: none; /* Отключает выделение текста */
 }
 
 .control-panel {
     border: solid 0.25rem white;
     margin: 0.5rem;
+    padding: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.control-panel input,
+.control-panel button {
+    font-size: 16px; /* Предотвращает масштабирование на iOS */
+    min-height: 44px; /* Минимальный размер для удобного касания */
 }
 
 .canvas-window {
@@ -24,4 +39,24 @@ body {
     width: 100%;
     height: 100%;
     display: block;
+    touch-action: none; /* Отключает стандартные жесты браузера на canvas */
+}
+
+/* Медиа-запросы для мобильных устройств */
+@media (max-width: 768px) {
+    .control-panel {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .control-panel input,
+    .control-panel button {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+    
+    #textOutput {
+        text-align: center;
+        font-size: 14px;
+    }
 }
