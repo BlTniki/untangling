@@ -5,7 +5,7 @@ Untangling.Config = (function() {
     const EPS = 1E-9;
 
     const GameConfig = {
-        graphGeneratorName: "delaunator",
+        graphGeneratorName: "manual", // manual, delaunator,
         verticesCount: 20,
         vertexRadius: 10,
         basicVertexColor: 'rgb(0, 80, 177)',

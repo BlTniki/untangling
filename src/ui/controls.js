@@ -4,24 +4,33 @@ var Untangling = Untangling || {};
 Untangling.Controls = (function() {
     class Controls {
         constructor() {
-            this.verticesInput = document.getElementById("verticesInput");
             this.startButton = document.getElementById("startButton");
             this.textOutput = document.getElementById("textOutput");
             this.canvas = document.querySelector('canvas');
             this.scene = null;
             this.gameState = null;
+            this.configEditor = null;
         }
 
         onStartButtonClick(callback) {
             this.startButton.addEventListener("click", callback);
         }
 
-        getVerticesCount() {
-            return Number(this.verticesInput.value);
-        }
 
         setOutputText(text) {
             this.textOutput.textContent = text;
+        }
+
+        // Initialize configuration editor
+        initConfigEditor(config) {
+            this.configEditor = new Untangling.ConfigEditor(config);
+        }
+
+        // Set callback for config changes
+        onConfigChange(callback) {
+            if (this.configEditor) {
+                this.configEditor.setConfigChangeCallback(callback);
+            }
         }
 
         // Инициализация обработки событий мыши

@@ -9,10 +9,64 @@
 </head>
 <body>
     <div class="control-panel">
-        <input type="number" id="verticesInput" placeholder="Put number of vertices", value="10">
         <button id="startButton">Нажми меня</button>
+        <button id="configButton">Настройки</button>
         <span id="textOutput">Здесь будет вывод</span>
     </div>
+    
+    <!-- Configuration Editor Modal -->
+    <div id="configModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Настройки игры</h2>
+            <div class="config-form">
+                <div class="config-group">
+                    <label for="configGraphGenerator">Генератор графа:</label>
+                    <select id="configGraphGenerator">
+                        <option value="manual">Ручной</option>
+                        <option value="delaunator">Delaunator</option>
+                    </select>
+                </div>
+                <div class="config-group">
+                    <label for="configVerticesCount">Количество вершин:</label>
+                    <input type="number" id="configVerticesCount" min="3" max="100">
+                </div>
+                <div class="config-group">
+                    <label for="configVertexRadius">Радиус вершин:</label>
+                    <input type="number" id="configVertexRadius" min="1" max="50">
+                </div>
+                <div class="config-group">
+                    <label for="configEdgeWidth">Толщина ребер:</label>
+                    <input type="number" id="configEdgeWidth" min="1" max="10">
+                </div>
+                <div class="config-group">
+                    <label for="configBasicVertexColor">Цвет вершин:</label>
+                    <input type="color" id="configBasicVertexColor">
+                </div>
+                <div class="config-group">
+                    <label for="configHighlightedVertexColor">Цвет выделенных вершин:</label>
+                    <input type="color" id="configHighlightedVertexColor">
+                </div>
+                <div class="config-group">
+                    <label for="configBasicEdgeColor">Цвет ребер:</label>
+                    <input type="color" id="configBasicEdgeColor">
+                </div>
+                <div class="config-group">
+                    <label for="configHighlightedEdgeColor">Цвет выделенных ребер:</label>
+                    <input type="color" id="configHighlightedEdgeColor">
+                </div>
+                <div class="config-group">
+                    <label for="configBackgroundColor">Цвет фона:</label>
+                    <input type="color" id="configBackgroundColor">
+                </div>
+                <div class="config-buttons">
+                    <button id="configSave">Сохранить</button>
+                    <button id="configCancel">Отмена</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
     <div class="canvas-window">
         <canvas></canvas>
     </div>
@@ -29,6 +83,7 @@
     <script src="src/algorithms/intersection.js"></script>
     <script src="src/ui/timer.js"></script>
     <script src="src/ui/controls.js"></script>
+    <script src="src/ui/config-editor.js"></script>
     <script src="src/utils/helpers.js"></script>
     <script src="src/utils/graph-utils.js"></script>
 

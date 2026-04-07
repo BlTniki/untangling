@@ -54,8 +54,16 @@
     document.addEventListener("DOMContentLoaded", () => {
         const controls = new Untangling.Controls();
 
+        // Initialize configuration editor
+        controls.initConfigEditor(Untangling.Config);
+        
+        // Handle configuration changes
+        controls.onConfigChange(() => {
+            // Restart the game with new configuration
+            init();
+        });
+
         controls.onStartButtonClick(() => {
-            Untangling.Config.GameConfig.verticesCount = controls.getVerticesCount();
             init();
         });
 
