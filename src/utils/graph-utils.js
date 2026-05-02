@@ -72,17 +72,17 @@ Untangling.GraphUtils = (function() {
         }
     }
 
-    function initDelaunatorPlanarGraph(gameConfig) {
+    function initDelaunatorPlanarGraph(gameConfig, visualState) {
         let output = generateDelaunatorPlanarGraph(
             gameConfig.verticesCount
         );
-        let gameState =  new Untangling.GameState(output.vertices, output.edges);
+        let gameState =  new Untangling.GameState(output.vertices, output.edges, visualState);
         scatterVerticesRandomly(gameState.vertices);
 
         return gameState;
     }
 
-    function initManualGraph(gameConfig) {
+    function initManualGraph(gameConfig, visualState) {
         var v1 = new Untangling.Vertex(-0.5, -0.5);
         var v2 = new Untangling.Vertex(-0.5, 0.5);
         var v3 = new Untangling.Vertex(0.5, -0.5);
@@ -102,17 +102,17 @@ Untangling.GraphUtils = (function() {
             new Untangling.Edge(v3, v4)
         ];
 
-        return new Untangling.GameState(vertices, edges)
+        return new Untangling.GameState(vertices, edges, visualState)
     }
 
-    function initPlanarGraph(gameConfig) {
+    function initPlanarGraph(gameConfig, visualState) {
         if (gameConfig.graphGeneratorName === "manual") {
-            return initManualGraph(gameConfig);
+            return initManualGraph(gameConfig, visualState);
         }
         if (gameConfig.graphGeneratorName === "delaunator") {
-            return initDelaunatorPlanarGraph(gameConfig);
+            return initDelaunatorPlanarGraph(gameConfig, visualState);
         }
-        return initManualGraph(gameConfig);
+        return initManualGraph(gameConfig, visualState);
     }
 
     return {

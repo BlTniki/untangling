@@ -13,6 +13,7 @@ Untangling.Theme = (function() {
             strokeWidth: 1
         },
         vertexHighlighted: {
+            radius: 10,
             fill: "rgb(177, 0, 0)",
             stroke: "rgb(107, 0, 0)",
             strokeWidth: 1

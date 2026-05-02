@@ -3,10 +3,9 @@ var Untangling = Untangling || {};
 
 Untangling.GameState = (function() {
     class GameState {
-        constructor(vertices, edges) {
+        constructor(vertices, edges, visualState) {
             this.vertices = vertices;
             this.selectedVertices = [];
-            this.highlightedVertices = new Set();
 
             this.gameTimer = new Untangling.Timer();
 
@@ -18,6 +17,13 @@ Untangling.GameState = (function() {
             });
 
             this.intersectEdgeIDs = new Set();
+            this.visualState = visualState;
+            
+            // Инициализируем все рёбра как resolved (не пересекающиеся)
+            this.edges.forEach(edge => {
+                this.visualState.setEdgeState(edge, 'resolved');
+            });
+            
             this.checkIntersections();
 
             this.prevMouseP = null;
@@ -50,20 +56,24 @@ Untangling.GameState = (function() {
             
             let toIntersect = newIntersectEdgeIDs.difference(this.intersectEdgeIDs);
             let toClear = this.intersectEdgeIDs.difference(newIntersectEdgeIDs);
-            toIntersect.forEach(edgeID => this.edgesMap[edgeID].isIntersect = true);
-            toClear.forEach(edgeID => this.edgesMap[edgeID].isIntersect = false);
+            
+            // Обновляем состояния рёбер через VisualState
+            toIntersect.forEach(edgeID => this.visualState.setEdgeState(this.edgesMap[edgeID], 'intersecting'));
+            toClear.forEach(edgeID => this.visualState.setEdgeState(this.edgesMap[edgeID], 'resolved'));
             this.intersectEdgeIDs = newIntersectEdgeIDs;
 
             return this.intersectEdgeIDs.size;
         }
 
         freeVertices() {
-            this.selectedVertices = [];
-
-            this.highlightedVertices.forEach(vertex => {
-                vertex.isHighlighted = false;
+            // Очищаем состояния только выделенных вершин и их соседей
+            this.selectedVertices.forEach(vertex => {
+                this.visualState.setVertexState(vertex, 'normal');
+                vertex.neighbors.forEach(neighborVertex => {
+                    this.visualState.setVertexState(neighborVertex, 'normal');
+                });
             });
-            this.highlightedVertices = new Set();
+            this.selectedVertices = [];
         }
 
         selectVertices(mouseP, hitbox) {
@@ -74,17 +84,9 @@ Untangling.GameState = (function() {
 
             // highlight selected vertices and their neighbors
             this.selectedVertices.forEach(vertex => {
-                if (this.highlightedVertices.has(vertex)) {
-                    return;
-                }
-                vertex.isHighlighted = true;
-                this.highlightedVertices.add(vertex);
+                this.visualState.setVertexState(vertex, 'highlighted');
                 vertex.neighbors.forEach(neighborVertex => {
-                    if (this.highlightedVertices.has(neighborVertex)) {
-                        return;
-                    }
-                    neighborVertex.isHighlighted = true;
-                    this.highlightedVertices.add(neighborVertex);
+                    this.visualState.setVertexState(neighborVertex, 'highlighted');
                 });
             });
 

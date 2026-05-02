@@ -16,14 +16,14 @@
                 let startPos = scene.PlaneToCanvas(planeSegment[0][0], planeSegment[0][1]);
                 let endPos = scene.PlaneToCanvas(planeSegment[1][0], planeSegment[1][1]);
                 
-                const edgeStyle = edge.isIntersect ? scene.theme.edge : scene.theme.edgeResolved;
+                const edgeStyle = gameState.visualState.getEdgeStyle(edge);
                 renderer.drawEdge(startPos, endPos, edgeStyle);
             });
 
             // Рисуем вершины
             gameState.vertices.forEach(vertex => {
                 let point = scene.PlaneToCanvas(vertex.x, vertex.y);
-                const vertexStyle = vertex.isHighlighted ? scene.theme.vertexHighlighted : scene.theme.vertex;
+                const vertexStyle = gameState.visualState.getVertexStyle(vertex);
                 renderer.drawVertex(point, vertexStyle);
             });
 
@@ -45,11 +45,12 @@
 
         const scene = new Untangling.Scene(canvas, Untangling.Theme.DefaultTheme);
         const renderer = new Untangling.Renderer(canvas);
-        console.debug("Game scene and renderer initiated");
+        const visualState = new Untangling.VisualState(scene.theme);
+        console.debug("Game scene, renderer and visual state initiated");
 
         console.debug("Init game");
 
-        const gameState = Untangling.GraphUtils.initPlanarGraph(Untangling.Config.GameConfig);
+        const gameState = Untangling.GraphUtils.initPlanarGraph(Untangling.Config.GameConfig, visualState);
         const controls = new Untangling.Controls();
         gameState.gameTimer.outputState = (output => controls.setOutputText(output));
 
