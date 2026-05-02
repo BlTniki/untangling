@@ -20,6 +20,15 @@ Untangling.Intersection = (function() {
         return t > EPS && t < 1 - EPS && u > EPS && u < 1 - EPS;
     }
 
+    /**
+     * Проверяет, есть ли у двух рёбер общая вершина.
+     * Рёбра с общей вершиной никогда не пересекаются в классическом смысле.
+     */
+    function sharesVertex(e1, e2) {
+        return e1.v1 === e2.v1 || e1.v1 === e2.v2 ||
+               e1.v2 === e2.v1 || e1.v2 === e2.v2;
+    }
+
     /*
      * По сути задачка определения является ли точка внутри круга
      * Круг тут это куда было пользовательское нажатие
@@ -31,6 +40,7 @@ Untangling.Intersection = (function() {
     
     return {
         edgesIntersect: edgesIntersect,
+        sharesVertex: sharesVertex,
         isVertexHit: isVertexHit
     };
 })();

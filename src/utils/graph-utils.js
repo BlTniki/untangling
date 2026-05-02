@@ -78,6 +78,7 @@ Untangling.GraphUtils = (function() {
         );
         let gameState =  new Untangling.GameState(output.vertices, output.edges, visualState);
         scatterVerticesRandomly(gameState.vertices);
+        gameState.markDirty(); // Пересчитать пересечения после перемешивания вершин
 
         return gameState;
     }

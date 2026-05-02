@@ -8,11 +8,10 @@ Untangling.Edge = (function() {
          * @param {Vertex} v2 segment end vertex
          */
         constructor(v1, v2) {
-            // смещение начала сегмента и конца на радиус хитбокса вершины
-            // чтобы при поиске пересечений сегментов
             this.v1 = v1;
             this.v2 = v2;
-            this.ID = `x${v1.x}y${v1.y}x${v2.x}y${v2.y}`;
+            // Стабильный ID на основе id вершин, не зависит от координат
+            this.ID = `${v1.id}-${v2.id}`;
         }
 
         toSegment() {
