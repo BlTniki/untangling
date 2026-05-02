@@ -1,4 +1,4 @@
-// Сцена игры
+// Сцена игры - отвечает за координатную систему и преобразования
 var Untangling = Untangling || {};
 
 Untangling.Scene = (function() {
@@ -8,7 +8,6 @@ Untangling.Scene = (function() {
 
             canvas.width = canvas.getBoundingClientRect().width;
             canvas.height = canvas.getBoundingClientRect().height;
-            this.context = canvas.getContext('2d');
 
             this.theme = theme;
         }
@@ -90,56 +89,6 @@ Untangling.Scene = (function() {
                 this.canvas.width / 2 + this.theme.vertex.radius,
                 this.canvas.height / 2
             ).x * 1.2
-        }
-
-        drawBackground() {
-            this.context.fillStyle = this.theme.background.color;
-            this.context.fillRect(0, 0, this.canvas.width, this.canvas.height);
-        }
-
-        drawVertices(vertices) {
-            vertices.forEach(vertex => {
-                let point = this.PlaneToCanvas(vertex.x, vertex.y);
-
-                this.context.beginPath();
-
-                this.context.arc(point.x, point.y, this.theme.vertex.radius, 0, Math.PI*2);
-                if (vertex.isHighlighted) {
-                    this.context.fillStyle = this.theme.vertexHighlighted.fill;
-                } else {
-                    this.context.fillStyle = this.theme.vertex.fill;
-                }
-                this.context.fill();
-                this.context.lineWidth = this.theme.vertex.strokeWidth;
-                this.context.strokeStyle = vertex.isHighlighted ? this.theme.vertexHighlighted.stroke : this.theme.vertex.stroke;
-                this.context.stroke();
-
-                this.context.closePath();
-            });
-        }
-
-        drawEdges(edges) {
-            edges.forEach(edge => {
-                let planeSegment = edge.toSegment();
-                let windowSegmentStart = this.PlaneToCanvas(planeSegment[0][0], planeSegment[0][1]);
-                let windowSegmentEnd = this.PlaneToCanvas(planeSegment[1][0], planeSegment[1][1]);
-
-                this.context.beginPath();
-                this.context.moveTo(windowSegmentStart.x, windowSegmentStart.y);
-                this.context.lineTo(windowSegmentEnd.x, windowSegmentEnd.y);
-                const prevStrokeStyle = this.context.strokeStyle;
-                const prevStrokeWidth = this.context.lineWidth;
-                if (edge.isIntersect) {
-                    this.context.strokeStyle = this.theme.edge.color;
-                } else {
-                    this.context.strokeStyle = this.theme.edgeResolved.color;
-                }
-                this.context.lineWidth = this.theme.edge.width;
-                this.context.stroke();
-                this.context.strokeStyle = prevStrokeStyle;
-                this.context.lineWidth = prevStrokeWidth;
-                this.context.closePath();
-            });
         }
     }
 

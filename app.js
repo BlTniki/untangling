@@ -1,6 +1,6 @@
 // Основное приложение Untangling
 (function() {
-    function buildGameLoop(gameState, scene) {
+    function buildGameLoop(gameState, scene, renderer) {
         /**
          * Просто удобный конструктор loop функции,
          * чтобы меньше колдовать с передачей параметров в requestAnimationFrame ()
@@ -8,10 +8,24 @@
         function loop() {
             let intersectCount = gameState.checkIntersections();
 
-            scene.drawBackground();
+            renderer.drawBackground(scene.theme.background);
 
-            scene.drawEdges(gameState.edges);
-            scene.drawVertices(gameState.vertices);
+            // Рисуем рёбра
+            gameState.edges.forEach(edge => {
+                let planeSegment = edge.toSegment();
+                let startPos = scene.PlaneToCanvas(planeSegment[0][0], planeSegment[0][1]);
+                let endPos = scene.PlaneToCanvas(planeSegment[1][0], planeSegment[1][1]);
+                
+                const edgeStyle = edge.isIntersect ? scene.theme.edge : scene.theme.edgeResolved;
+                renderer.drawEdge(startPos, endPos, edgeStyle);
+            });
+
+            // Рисуем вершины
+            gameState.vertices.forEach(vertex => {
+                let point = scene.PlaneToCanvas(vertex.x, vertex.y);
+                const vertexStyle = vertex.isHighlighted ? scene.theme.vertexHighlighted : scene.theme.vertex;
+                renderer.drawVertex(point, vertexStyle);
+            });
 
             gameState.gameTimer.updateState(intersectCount);
             requestAnimationFrame(loop);
@@ -30,7 +44,8 @@
         }
 
         const scene = new Untangling.Scene(canvas, Untangling.Theme.DefaultTheme);
-        console.debug("Game scene initiated");
+        const renderer = new Untangling.Renderer(canvas);
+        console.debug("Game scene and renderer initiated");
 
         console.debug("Init game");
 
@@ -44,7 +59,7 @@
 
         console.debug("Game initiated");
 
-        const loop = buildGameLoop(gameState, scene);
+        const loop = buildGameLoop(gameState, scene, renderer);
 
         console.debug("Starting the game...");
         gameState.gameTimer.start();
