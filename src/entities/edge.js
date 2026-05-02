@@ -9,10 +9,9 @@ Untangling.Edge = (function() {
          */
         constructor(v1, v2) {
             // смещение начала сегмента и конца на радиус хитбокса вершины
-            // чтобы при поиске пересечений сегментов 
+            // чтобы при поиске пересечений сегментов
             this.v1 = v1;
             this.v2 = v2;
-            this.isIntersect = false;
             this.ID = `x${v1.x}y${v1.y}x${v2.x}y${v2.y}`;
         }
 

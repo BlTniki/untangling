@@ -11,7 +11,6 @@ Untangling.Vertex = (function() {
             } else {
                 this.neighbors = neighbors;
             }
-            this.isHighlighted = false;
         }
     }
     
