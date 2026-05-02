@@ -22,8 +22,8 @@ Untangling.Controls = (function() {
         }
 
         // Initialize configuration editor
-        initConfigEditor(config) {
-            this.configEditor = new Untangling.ConfigEditor(config);
+        initConfigEditor(gameConfig, theme) {
+            this.configEditor = new Untangling.ConfigEditor(gameConfig, theme);
         }
 
         // Set callback for config changes

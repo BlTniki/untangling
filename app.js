@@ -80,14 +80,13 @@
     document.addEventListener("DOMContentLoaded", () => {
         const controls = new Untangling.Controls();
 
-        // TODO: Update ConfigEditor to work with Theme
-        // controls.initConfigEditor(Untangling.Config);
+        // Инициализация редактора настроек с GameConfig и Theme
+        controls.initConfigEditor(Untangling.Config.GameConfig, Untangling.Theme.DefaultTheme);
         
-        // TODO: Handle configuration changes
-        // controls.onConfigChange(() => {
-        //     // Restart the game with new configuration
-        //     init();
-        // });
+        // При изменении настроек — перезапускаем игру
+        controls.onConfigChange(() => {
+            init();
+        });
 
         controls.onStartButtonClick(() => {
             init();

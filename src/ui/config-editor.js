@@ -1,20 +1,19 @@
 // Configuration Editor Module
+// Работает с GameConfig (игровые настройки) и Theme (визуальные настройки)
 var Untangling = Untangling || {};
 
 Untangling.ConfigEditor = (function() {
     class ConfigEditor {
-        constructor(config) {
-            this.config = config;
+        constructor(gameConfig, theme) {
+            this.gameConfig = gameConfig;
+            this.theme = theme;
             this.modal = document.getElementById('configModal');
             this.configButton = document.getElementById('configButton');
             this.closeButton = document.querySelector('.close');
             this.saveButton = document.getElementById('configSave');
             this.cancelButton = document.getElementById('configCancel');
-            
-            
-            // Load saved configuration from cookies
-            this.loadConfigFromCookies();
-            
+            this.configChangeCallback = null;
+
             this.init();
         }
 
@@ -34,7 +33,7 @@ Untangling.ConfigEditor = (function() {
         }
 
         open() {
-            this.loadCurrentConfig();
+            this.loadCurrentValues();
             this.modal.style.display = 'block';
         }
 
@@ -42,32 +41,65 @@ Untangling.ConfigEditor = (function() {
             this.modal.style.display = 'none';
         }
 
-        loadCurrentConfig() {
-            document.getElementById('configGraphGenerator').value = this.config.GameConfig.graphGeneratorName;
-            document.getElementById('configVerticesCount').value = this.config.GameConfig.verticesCount;
-            document.getElementById('configVertexRadius').value = this.config.GameConfig.vertexRadius;
-            document.getElementById('configEdgeWidth').value = this.config.GameConfig.edgeWidth;
-            document.getElementById('configBasicVertexColor').value = this.rgbToHex(this.config.GameConfig.basicVertexColor);
-            document.getElementById('configHighlightedVertexColor').value = this.rgbToHex(this.config.GameConfig.highlightedVertexColor);
-            document.getElementById('configBasicEdgeColor').value = this.rgbToHex(this.config.GameConfig.basicEdgeColor);
-            document.getElementById('configHighlightedEdgeColor').value = this.rgbToHex(this.config.GameConfig.highlightedEdgeColor);
-            document.getElementById('configBackgroundColor').value = this.rgbToHex(this.config.GameConfig.backgroundColor);
+        /**
+         * Загружает текущие значения из GameConfig и Theme в форму
+         */
+        loadCurrentValues() {
+            // Игровые настройки
+            document.getElementById('configGraphGenerator').value = this.gameConfig.graphGeneratorName;
+            document.getElementById('configVerticesCount').value = this.gameConfig.verticesCount;
+
+            // Тема: вершины
+            document.getElementById('themeVertexRadius').value = this.theme.vertex.radius;
+            document.getElementById('themeVertexFill').value = this.rgbToHex(this.theme.vertex.fill);
+            document.getElementById('themeVertexStroke').value = this.rgbToHex(this.theme.vertex.stroke);
+
+            // Тема: выделенные вершины
+            document.getElementById('themeHighlightedFill').value = this.rgbToHex(this.theme.vertexHighlighted.fill);
+            document.getElementById('themeHighlightedStroke').value = this.rgbToHex(this.theme.vertexHighlighted.stroke);
+
+            // Тема: рёбра
+            document.getElementById('themeEdgeWidth').value = this.theme.edge.width;
+            document.getElementById('themeEdgeColor').value = this.rgbToHex(this.theme.edge.color);
+            document.getElementById('themeEdgeResolvedColor').value = this.rgbToHex(this.theme.edgeResolved.color);
+
+            // Тема: фон
+            document.getElementById('themeBackgroundColor').value = this.rgbToHex(this.theme.background.color);
         }
 
+        /**
+         * Сохраняет значения из формы в GameConfig и Theme
+         */
         save() {
-            // Update config with new values
-            this.config.GameConfig.graphGeneratorName = document.getElementById('configGraphGenerator').value;
-            this.config.GameConfig.verticesCount = parseInt(document.getElementById('configVerticesCount').value);
-            this.config.GameConfig.vertexRadius = parseInt(document.getElementById('configVertexRadius').value);
-            this.config.GameConfig.edgeWidth = parseInt(document.getElementById('configEdgeWidth').value);
-            this.config.GameConfig.basicVertexColor = this.hexToRgb(document.getElementById('configBasicVertexColor').value);
-            this.config.GameConfig.highlightedVertexColor = this.hexToRgb(document.getElementById('configHighlightedVertexColor').value);
-            this.config.GameConfig.basicEdgeColor = this.hexToRgb(document.getElementById('configBasicEdgeColor').value);
-            this.config.GameConfig.highlightedEdgeColor = this.hexToRgb(document.getElementById('configHighlightedEdgeColor').value);
-            this.config.GameConfig.backgroundColor = this.hexToRgb(document.getElementById('configBackgroundColor').value);
+            // Обновляем игровые настройки
+            this.gameConfig.graphGeneratorName = document.getElementById('configGraphGenerator').value;
+            this.gameConfig.verticesCount = parseInt(document.getElementById('configVerticesCount').value);
 
-            // Trigger config change event
-            this.onConfigChange();
+            // Обновляем тему: вершины
+            const vertexRadius = parseInt(document.getElementById('themeVertexRadius').value);
+            this.theme.vertex.radius = vertexRadius;
+            this.theme.vertexHighlighted.radius = vertexRadius; // Синхронизируем радиус
+            this.theme.vertex.fill = this.hexToRgb(document.getElementById('themeVertexFill').value);
+            this.theme.vertex.stroke = this.hexToRgb(document.getElementById('themeVertexStroke').value);
+
+            // Обновляем тему: выделенные вершины
+            this.theme.vertexHighlighted.fill = this.hexToRgb(document.getElementById('themeHighlightedFill').value);
+            this.theme.vertexHighlighted.stroke = this.hexToRgb(document.getElementById('themeHighlightedStroke').value);
+
+            // Обновляем тему: рёбра
+            const edgeWidth = parseInt(document.getElementById('themeEdgeWidth').value);
+            this.theme.edge.width = edgeWidth;
+            this.theme.edgeResolved.width = edgeWidth; // Синхронизируем толщину
+            this.theme.edge.color = this.hexToRgb(document.getElementById('themeEdgeColor').value);
+            this.theme.edgeResolved.color = this.hexToRgb(document.getElementById('themeEdgeResolvedColor').value);
+
+            // Обновляем тему: фон
+            this.theme.background.color = this.hexToRgb(document.getElementById('themeBackgroundColor').value);
+
+            // Уведомляем о изменении конфигурации
+            if (this.configChangeCallback) {
+                this.configChangeCallback();
+            }
             
             this.close();
         }
@@ -94,13 +126,6 @@ Untangling.ConfigEditor = (function() {
                 return `rgb(${r}, ${g}, ${b})`;
             }
             return 'rgb(0, 0, 0)';
-        }
-
-        onConfigChange() {
-            // This will be set by the main application
-            if (this.configChangeCallback) {
-                this.configChangeCallback();
-            }
         }
 
         setConfigChangeCallback(callback) {

@@ -90,18 +90,6 @@ body {
     z-index: 1001;
 }
 
-.modal-content {
-    background-color: #fefefe;
-    margin: 5% auto;
-    padding: 20px;
-    border: 1px solid #888;
-    border-radius: 8px;
-    width: 80%;
-    max-width: 500px;
-    max-height: 80vh;
-    overflow-y: auto;
-}
-
 .close {
     color: #aaa;
     float: right;
@@ -118,6 +106,21 @@ body {
 
 .config-form {
     margin-top: 20px;
+}
+
+.config-form h3 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #ddd;
+    color: #555;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.config-form h3:first-child {
+    margin-top: 0;
 }
 
 .config-group {

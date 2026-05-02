@@ -18,8 +18,10 @@
     <div id="configModal" class="modal">
         <div class="modal-content">
             <span class="close">&times;</span>
-            <h2>Настройки игры</h2>
+            <h2>Настройки</h2>
             <div class="config-form">
+                <!-- Секция: Настройки игры -->
+                <h3>Игра</h3>
                 <div class="config-group">
                     <label for="configGraphGenerator">Генератор графа:</label>
                     <select id="configGraphGenerator">
@@ -31,33 +33,44 @@
                     <label for="configVerticesCount">Количество вершин:</label>
                     <input type="number" id="configVerticesCount" min="3" max="100">
                 </div>
+
+                <!-- Секция: Тема оформления -->
+                <h3>Тема оформления</h3>
                 <div class="config-group">
-                    <label for="configVertexRadius">Радиус вершин:</label>
-                    <input type="number" id="configVertexRadius" min="1" max="50">
+                    <label for="themeVertexRadius">Радиус вершин:</label>
+                    <input type="number" id="themeVertexRadius" min="1" max="50">
                 </div>
                 <div class="config-group">
-                    <label for="configEdgeWidth">Толщина ребер:</label>
-                    <input type="number" id="configEdgeWidth" min="1" max="10">
+                    <label for="themeVertexFill">Цвет вершин:</label>
+                    <input type="color" id="themeVertexFill">
                 </div>
                 <div class="config-group">
-                    <label for="configBasicVertexColor">Цвет вершин:</label>
-                    <input type="color" id="configBasicVertexColor">
+                    <label for="themeVertexStroke">Обводка вершин:</label>
+                    <input type="color" id="themeVertexStroke">
                 </div>
                 <div class="config-group">
-                    <label for="configHighlightedVertexColor">Цвет выделенных вершин:</label>
-                    <input type="color" id="configHighlightedVertexColor">
+                    <label for="themeHighlightedFill">Цвет выделенных вершин:</label>
+                    <input type="color" id="themeHighlightedFill">
                 </div>
                 <div class="config-group">
-                    <label for="configBasicEdgeColor">Цвет ребер:</label>
-                    <input type="color" id="configBasicEdgeColor">
+                    <label for="themeHighlightedStroke">Обводка выделенных вершин:</label>
+                    <input type="color" id="themeHighlightedStroke">
                 </div>
                 <div class="config-group">
-                    <label for="configHighlightedEdgeColor">Цвет выделенных ребер:</label>
-                    <input type="color" id="configHighlightedEdgeColor">
+                    <label for="themeEdgeWidth">Толщина рёбер:</label>
+                    <input type="number" id="themeEdgeWidth" min="1" max="10">
                 </div>
                 <div class="config-group">
-                    <label for="configBackgroundColor">Цвет фона:</label>
-                    <input type="color" id="configBackgroundColor">
+                    <label for="themeEdgeColor">Цвет рёбер:</label>
+                    <input type="color" id="themeEdgeColor">
+                </div>
+                <div class="config-group">
+                    <label for="themeEdgeResolvedColor">Цвет распутанных рёбер:</label>
+                    <input type="color" id="themeEdgeResolvedColor">
+                </div>
+                <div class="config-group">
+                    <label for="themeBackgroundColor">Цвет фона:</label>
+                    <input type="color" id="themeBackgroundColor">
                 </div>
                 <div class="config-buttons">
                     <button id="configSave">Сохранить</button>
