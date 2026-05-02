@@ -29,7 +29,7 @@
             canvas.height = canvas.getBoundingClientRect().height;
         }
 
-        const scene = new Untangling.Scene(canvas, Untangling.Config.GameConfig);
+        const scene = new Untangling.Scene(canvas, Untangling.Theme.DefaultTheme);
         console.debug("Game scene initiated");
 
         console.debug("Init game");
@@ -54,14 +54,14 @@
     document.addEventListener("DOMContentLoaded", () => {
         const controls = new Untangling.Controls();
 
-        // Initialize configuration editor
-        controls.initConfigEditor(Untangling.Config);
+        // TODO: Update ConfigEditor to work with Theme
+        // controls.initConfigEditor(Untangling.Config);
         
-        // Handle configuration changes
-        controls.onConfigChange(() => {
-            // Restart the game with new configuration
-            init();
-        });
+        // TODO: Handle configuration changes
+        // controls.onConfigChange(() => {
+        //     // Restart the game with new configuration
+        //     init();
+        // });
 
         controls.onStartButtonClick(() => {
             init();

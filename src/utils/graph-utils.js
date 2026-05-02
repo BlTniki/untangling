@@ -74,8 +74,7 @@ Untangling.GraphUtils = (function() {
 
     function initDelaunatorPlanarGraph(gameConfig) {
         let output = generateDelaunatorPlanarGraph(
-            gameConfig.verticesCount,
-            gameConfig.vertexRadius
+            gameConfig.verticesCount
         );
         let gameState =  new Untangling.GameState(output.vertices, output.edges);
         scatterVerticesRandomly(gameState.vertices);

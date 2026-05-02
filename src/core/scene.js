@@ -3,14 +3,14 @@ var Untangling = Untangling || {};
 
 Untangling.Scene = (function() {
     class Scene {
-        constructor (canvas, sceneConfig) {
+        constructor (canvas, theme) {
             this.canvas = canvas;
 
             canvas.width = canvas.getBoundingClientRect().width;
             canvas.height = canvas.getBoundingClientRect().height;
             this.context = canvas.getContext('2d');
 
-            this.sceneConfig = sceneConfig;
+            this.theme = theme;
         }
 
         /**
@@ -87,13 +87,13 @@ Untangling.Scene = (function() {
          */
         HitRadiusOnPlane() {
             return this.CanvasToPlane(
-                this.canvas.width / 2 + this.sceneConfig.vertexRadius,
+                this.canvas.width / 2 + this.theme.vertex.radius,
                 this.canvas.height / 2
             ).x * 1.2
         }
 
         drawBackground() {
-            this.context.fillStyle = this.sceneConfig.backgroundColor;
+            this.context.fillStyle = this.theme.background.color;
             this.context.fillRect(0, 0, this.canvas.width, this.canvas.height);
         }
 
@@ -103,14 +103,15 @@ Untangling.Scene = (function() {
 
                 this.context.beginPath();
 
-                this.context.arc(point.x, point.y, this.sceneConfig.vertexRadius, 0, Math.PI*2);
+                this.context.arc(point.x, point.y, this.theme.vertex.radius, 0, Math.PI*2);
                 if (vertex.isHighlighted) {
-                    this.context.fillStyle = this.sceneConfig.highlightedVertexColor;
+                    this.context.fillStyle = this.theme.vertexHighlighted.fill;
                 } else {
-                    this.context.fillStyle = this.sceneConfig.basicVertexColor;
+                    this.context.fillStyle = this.theme.vertex.fill;
                 }
                 this.context.fill();
-                this.context.lineWidth = this.sceneConfig.vertexRadius * 0.1;
+                this.context.lineWidth = this.theme.vertex.strokeWidth;
+                this.context.strokeStyle = vertex.isHighlighted ? this.theme.vertexHighlighted.stroke : this.theme.vertex.stroke;
                 this.context.stroke();
 
                 this.context.closePath();
@@ -129,11 +130,11 @@ Untangling.Scene = (function() {
                 const prevStrokeStyle = this.context.strokeStyle;
                 const prevStrokeWidth = this.context.lineWidth;
                 if (edge.isIntersect) {
-                    this.context.strokeStyle = this.sceneConfig.basicEdgeColor;
+                    this.context.strokeStyle = this.theme.edge.color;
                 } else {
-                    this.context.strokeStyle = this.sceneConfig.highlightedEdgeColor;
+                    this.context.strokeStyle = this.theme.edgeResolved.color;
                 }
-                this.context.lineWidth = this.sceneConfig.edgeWidth;
+                this.context.lineWidth = this.theme.edge.width;
                 this.context.stroke();
                 this.context.strokeStyle = prevStrokeStyle;
                 this.context.lineWidth = prevStrokeWidth;
