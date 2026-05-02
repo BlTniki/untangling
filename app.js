@@ -2,12 +2,22 @@
 (function() {
     function buildGameLoop(gameState, scene, renderer) {
         /**
-         * Просто удобный конструктор loop функции,
-         * чтобы меньше колдовать с передачей параметров в requestAnimationFrame ()
+         * Конструктор loop функции с поддержкой deltaTime.
+         * requestAnimationFrame передаёт timestamp (DOMHighResTimeStamp) в callback.
+         * deltaTime вычисляется как разница между текущим и предыдущим кадром в секундах.
+         * Сейчас deltaTime не используется, но он необходим для будущих
+         * плавных визуальных переходов (fade-in/out, интерполяция цветов, анимации).
          */
-        function loop() {
+        let lastTime = 0;
+
+        function loop(currentTime) {
+            const deltaTime = lastTime === 0 ? 0 : (currentTime - lastTime) / 1000; // секунды
+            lastTime = currentTime;
+
+            // Обновление игровой логики
             let intersectCount = gameState.checkIntersections();
 
+            // Рендеринг
             renderer.drawBackground(scene.theme.background);
 
             // Рисуем рёбра
@@ -64,7 +74,7 @@
 
         console.debug("Starting the game...");
         gameState.gameTimer.start();
-        loop();
+        requestAnimationFrame(loop);
     }
 
     document.addEventListener("DOMContentLoaded", () => {
