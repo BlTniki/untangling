@@ -43,6 +43,23 @@ body {
     z-index: 1;
 }
 
+.debug-overlay {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 2;
+    display: none;
+    gap: 1rem;
+    font-family: monospace;
+    font-size: 13px;
+    color: #0f0;
+    background: rgba(0, 0, 0, 0.55);
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    pointer-events: none;
+    user-select: none;
+}
+
 /* Медиа-запросы для мобильных устройств */
 @media (max-width: 768px) {
     .control-panel {
@@ -132,6 +149,19 @@ body {
     margin-bottom: 5px;
     font-weight: bold;
     color: #333;
+}
+
+.config-group-checkbox label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.config-group-checkbox input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
 }
 
 .config-group input {

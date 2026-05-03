@@ -33,6 +33,12 @@
                     <label for="configVerticesCount">Количество вершин:</label>
                     <input type="number" id="configVerticesCount" min="3" max="100">
                 </div>
+                <div class="config-group config-group-checkbox">
+                    <label for="configShowDebug">
+                        <input type="checkbox" id="configShowDebug">
+                        Показывать FPS / ΔT
+                    </label>
+                </div>
 
                 <!-- Секция: Тема оформления -->
                 <h3>Тема оформления</h3>
@@ -82,6 +88,11 @@
     
     <div class="canvas-window">
         <canvas></canvas>
+        <div id="debugOverlay" class="debug-overlay">
+            <span id="fpsDisplay">FPS: --</span>
+            <span id="deltaTimeDisplay">ΔT: -- ms</span>
+            <span id="inputDisplay"></span>
+        </div>
     </div>
 
     <script src="utils/delaunator.js"></script>
@@ -97,6 +108,7 @@
     <script src="src/core/game-state.js"></script>
     <script src="src/algorithms/intersection.js"></script>
     <script src="src/ui/timer.js"></script>
+    <script src="src/ui/debug-overlay.js"></script>
     <script src="src/ui/controls.js"></script>
     <script src="src/ui/config-editor.js"></script>
     <script src="src/utils/helpers.js"></script>

@@ -10,15 +10,19 @@ Untangling.Controls = (function() {
             this.scene = null;
             this.gameState = null;
             this.configEditor = null;
+            this.debugOverlay = null;
         }
 
         onStartButtonClick(callback) {
             this.startButton.addEventListener("click", callback);
         }
 
-
         setOutputText(text) {
             this.textOutput.textContent = text;
+        }
+
+        setDebugOverlay(debugOverlay) {
+            this.debugOverlay = debugOverlay;
         }
 
         // Initialize configuration editor
@@ -38,18 +42,12 @@ Untangling.Controls = (function() {
             this.scene = scene;
             this.gameState = gameState;
 
-            const logInput = (eventType, e, mouseC, mouseP) => {
-                console.debug(
-                    `Input "${eventType}": at window {x:${e.clientX}, y:${e.clientY}}, at canvas {x:${mouseC.x}, y:${mouseC.y}}, at plane {x:${mouseP.x}, y:${mouseP.y}}`
-                );
-            };
-
             this.canvas.addEventListener('mousedown', (e) => {
                 const mouseC = this.scene.WindowToCanvas(e.clientX, e.clientY);
                 const mouseP = this.scene.CanvasToPlane(mouseC.x, mouseC.y);
                 const hitbox = this.scene.HitRadiusOnPlane();
 
-                logInput('mousedown', e, mouseC, mouseP);
+                if (this.debugOverlay) this.debugOverlay.updateInput('mousedown', mouseC, mouseP);
                 this.gameState.selectVertices(mouseP, hitbox);
             });
 
@@ -57,7 +55,7 @@ Untangling.Controls = (function() {
                 const mouseC = this.scene.WindowToCanvas(e.clientX, e.clientY);
                 const mouseP = this.scene.CanvasToPlane(mouseC.x, mouseC.y);
 
-                logInput('mousemove', e, mouseC, mouseP);
+                if (this.debugOverlay) this.debugOverlay.updateInput('mousemove', mouseC, mouseP);
                 this.gameState.moveSelectedVertices(mouseP);
             });
 
@@ -74,12 +72,6 @@ Untangling.Controls = (function() {
         initTouchEvents(scene, gameState) {
             this.scene = scene;
             this.gameState = gameState;
-
-            const logInput = (eventType, e, mouseC, mouseP) => {
-                console.debug(
-                    `Input "${eventType}": at window {x:${e.touches[0].clientX}, y:${e.touches[0].clientY}}, at canvas {x:${mouseC.x}, y:${mouseC.y}}, at plane {x:${mouseP.x}, y:${mouseP.y}}`
-                );
-            };
 
             // Обработчик для получения координат из тач-события
             const getTouchCoordinates = (e) => {
@@ -100,7 +92,7 @@ Untangling.Controls = (function() {
                 const { mouseC, mouseP } = getTouchCoordinates(e);
                 const hitbox = this.scene.HitRadiusOnPlane();
 
-                logInput('touchstart', e, mouseC, mouseP);
+                if (this.debugOverlay) this.debugOverlay.updateInput('touchstart', mouseC, mouseP);
                 this.gameState.selectVertices(mouseP, hitbox);
             });
 
@@ -108,7 +100,7 @@ Untangling.Controls = (function() {
                 e.preventDefault(); // Предотвращаем стандартное поведение браузера
                 const { mouseC, mouseP } = getTouchCoordinates(e);
 
-                logInput('touchmove', e, mouseC, mouseP);
+                if (this.debugOverlay) this.debugOverlay.updateInput('touchmove', mouseC, mouseP);
                 this.gameState.moveSelectedVertices(mouseP);
             });
 

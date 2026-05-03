@@ -48,6 +48,7 @@ Untangling.ConfigEditor = (function() {
             // Игровые настройки
             document.getElementById('configGraphGenerator').value = this.gameConfig.graphGeneratorName;
             document.getElementById('configVerticesCount').value = this.gameConfig.verticesCount;
+            document.getElementById('configShowDebug').checked = this.gameConfig.showDebugOverlay;
 
             // Тема: вершины
             document.getElementById('themeVertexRadius').value = this.theme.vertex.radius;
@@ -74,6 +75,7 @@ Untangling.ConfigEditor = (function() {
             // Обновляем игровые настройки
             this.gameConfig.graphGeneratorName = document.getElementById('configGraphGenerator').value;
             this.gameConfig.verticesCount = parseInt(document.getElementById('configVerticesCount').value);
+            this.gameConfig.showDebugOverlay = document.getElementById('configShowDebug').checked;
 
             // Обновляем тему: вершины
             const vertexRadius = parseInt(document.getElementById('themeVertexRadius').value);

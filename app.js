@@ -1,18 +1,19 @@
 // Основное приложение Untangling
 (function() {
-    function buildGameLoop(gameState, scene, renderer) {
+    function buildGameLoop(gameState, scene, renderer, debugOverlay) {
         /**
          * Конструктор loop функции с поддержкой deltaTime.
          * requestAnimationFrame передаёт timestamp (DOMHighResTimeStamp) в callback.
          * deltaTime вычисляется как разница между текущим и предыдущим кадром в секундах.
-         * Сейчас deltaTime не используется, но он необходим для будущих
-         * плавных визуальных переходов (fade-in/out, интерполяция цветов, анимации).
          */
         let lastTime = 0;
 
         function loop(currentTime) {
             const deltaTime = lastTime === 0 ? 0 : (currentTime - lastTime) / 1000; // секунды
             lastTime = currentTime;
+
+            // Обновление debug overlay (FPS, deltaTime)
+            debugOverlay.updatePerformance(deltaTime);
 
             // Обновление игровой логики
             let intersectCount = gameState.checkIntersections();
@@ -70,7 +71,12 @@
 
         console.debug("Game initiated");
 
-        const loop = buildGameLoop(gameState, scene, renderer);
+        // Инициализация debug overlay
+        const debugOverlay = new Untangling.DebugOverlay();
+        debugOverlay.setVisible(Untangling.Config.GameConfig.showDebugOverlay);
+        controls.setDebugOverlay(debugOverlay);
+
+        const loop = buildGameLoop(gameState, scene, renderer, debugOverlay);
 
         console.debug("Starting the game...");
         gameState.gameTimer.start();
