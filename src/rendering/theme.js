@@ -25,6 +25,11 @@ Untangling.Theme = (function() {
         edgeResolved: {
             color: "rgb(223, 216, 0)",
             width: 2
+        },
+        grid: {
+            color: "rgb(200, 200, 200)",
+            lineWidth: 1,
+            dashPattern: [5, 5]
         }
     };
 

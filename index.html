@@ -13,7 +13,7 @@
         <button id="configButton">Настройки</button>
         <span id="textOutput">Здесь будет вывод</span>
     </div>
-    
+
     <!-- Configuration Editor Modal -->
     <div id="configModal" class="modal">
         <div class="modal-content">
@@ -37,6 +37,12 @@
                     <label for="configShowDebug">
                         <input type="checkbox" id="configShowDebug">
                         Показывать FPS / ΔT
+                    </label>
+                </div>
+                <div class="config-group config-group-checkbox">
+                    <label for="configShowGrid">
+                        <input type="checkbox" id="configShowGrid">
+                        Показывать сетку (Spatial Grid)
                     </label>
                 </div>
 
@@ -78,6 +84,10 @@
                     <label for="themeBackgroundColor">Цвет фона:</label>
                     <input type="color" id="themeBackgroundColor">
                 </div>
+                <div class="config-group">
+                    <label for="themeGridColor">Цвет сетки:</label>
+                    <input type="color" id="themeGridColor">
+                </div>
                 <div class="config-buttons">
                     <button id="configSave">Сохранить</button>
                     <button id="configCancel">Отмена</button>
@@ -85,7 +95,7 @@
             </div>
         </div>
     </div>
-    
+
     <div class="canvas-window">
         <canvas></canvas>
         <div id="debugOverlay" class="debug-overlay">
@@ -105,6 +115,7 @@
     <script src="src/rendering/visual-state.js"></script>
     <script src="src/rendering/renderer.js"></script>
     <script src="src/core/scene.js"></script>
+    <script src="src/core/spatial-grid.js"></script>
     <script src="src/core/game-state.js"></script>
     <script src="src/algorithms/intersection.js"></script>
     <script src="src/ui/timer.js"></script>

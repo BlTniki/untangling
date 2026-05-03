@@ -7,7 +7,9 @@ Untangling.Config = (function() {
     const GameConfig = {
         graphGeneratorName: "delaunator", // manual, delaunator
         verticesCount: 20,
-        showDebugOverlay: false
+        showDebugOverlay: false,
+        showGrid: false,
+        gridCellSize: 0.5
     };
 
     return {

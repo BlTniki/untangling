@@ -1,5 +1,7 @@
 // Основное приложение Untangling
 (function() {
+    let spatialGrid = null;
+
     function buildGameLoop(gameState, scene, renderer, debugOverlay) {
         /**
          * Конструктор loop функции с поддержкой deltaTime.
@@ -20,6 +22,12 @@
 
             // Рендеринг
             renderer.drawBackground(scene.theme.background);
+
+            // Рисуем сетку (если включена)
+            if (Untangling.Config.GameConfig.showGrid && spatialGrid) {
+                const gridLines = spatialGrid.getGridLines();
+                renderer.drawGrid(gridLines, scene, scene.theme.grid);
+            }
 
             // Рисуем рёбра
             gameState.edges.forEach(edge => {
@@ -49,12 +57,19 @@
         console.debug("Init game scene");
         const canvas = document.querySelector('canvas');
 
+        // Создаём spatial grid
+        spatialGrid = new Untangling.SpatialGrid(Untangling.Config.GameConfig.gridCellSize);
+
+        const scene = new Untangling.Scene(canvas, Untangling.Theme.DefaultTheme);
+
         window.onresize = function() {
             canvas.width = canvas.getBoundingClientRect().width;
             canvas.height = canvas.getBoundingClientRect().height;
+            // Пересчитываем сетку при изменении размера окна
+            if (spatialGrid) {
+                spatialGrid.rebuild(scene);
+            }
         }
-
-        const scene = new Untangling.Scene(canvas, Untangling.Theme.DefaultTheme);
         const renderer = new Untangling.Renderer(canvas);
         const visualState = new Untangling.VisualState(scene.theme);
         console.debug("Game scene, renderer and visual state initiated");
@@ -75,6 +90,9 @@
         const debugOverlay = new Untangling.DebugOverlay();
         debugOverlay.setVisible(Untangling.Config.GameConfig.showDebugOverlay);
         controls.setDebugOverlay(debugOverlay);
+
+        // Первоначальный расчёт сетки
+        spatialGrid.rebuild(scene);
 
         const loop = buildGameLoop(gameState, scene, renderer, debugOverlay);
 

@@ -38,17 +38,17 @@ Untangling.GameState = (function() {
             // Множество пар пересекающихся рёбер: "edgeID1|edgeID2" (отсортированные)
             this._intersectPairs = new Set();
             this.visualState = visualState;
-            
+
             // Dirty-флаг: нужно ли пересчитывать пересечения
             this._dirty = true;
             // Множество вершин, которые были перемещены с последней проверки
             this._movedVertices = new Set();
-            
+
             // Инициализируем все рёбра как resolved (не пересекающиеся)
             this.edges.forEach(edge => {
                 this.visualState.setEdgeState(edge, 'resolved');
             });
-            
+
             this.checkIntersections();
 
             this.prevMouseP = null;
@@ -177,11 +177,11 @@ Untangling.GameState = (function() {
 
             const toIntersect = setDifference(newIntersectEdgeIDs, this.intersectEdgeIDs);
             const toClear = setDifference(this.intersectEdgeIDs, newIntersectEdgeIDs);
-            
+
             // Обновляем состояния рёбер через VisualState
             toIntersect.forEach(edgeID => this.visualState.setEdgeState(this.edgesMap[edgeID], 'intersecting'));
             toClear.forEach(edgeID => this.visualState.setEdgeState(this.edgesMap[edgeID], 'resolved'));
-            
+
             this.intersectEdgeIDs = newIntersectEdgeIDs;
             this._intersectPairs = newIntersectPairs;
 
@@ -240,6 +240,6 @@ Untangling.GameState = (function() {
             this.prevMouseP = mouseP;
         }
     }
-    
+
     return GameState;
 })();

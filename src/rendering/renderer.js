@@ -44,6 +44,31 @@ Untangling.Renderer = (function() {
         }
 
         /**
+         * Рисует сетку spatial grid.
+         * @param {Array} lines — массив линий в plane-координатах { x1, y1, x2, y2 }
+         * @param {Untangling.Scene} scene — сцена для преобразования координат
+         * @param {Object} gridStyle — стиль сетки { color, lineWidth, dashPattern }
+         */
+        drawGrid(lines, scene, gridStyle) {
+            this.context.save();
+            this.context.strokeStyle = gridStyle.color;
+            this.context.lineWidth = gridStyle.lineWidth;
+            this.context.setLineDash(gridStyle.dashPattern);
+
+            lines.forEach(line => {
+                const start = scene.PlaneToCanvas(line.x1, line.y1);
+                const end = scene.PlaneToCanvas(line.x2, line.y2);
+
+                this.context.beginPath();
+                this.context.moveTo(start.x, start.y);
+                this.context.lineTo(end.x, end.y);
+                this.context.stroke();
+            });
+
+            this.context.restore();
+        }
+
+        /**
          * Сохраняет текущее состояние контекста
          */
         save() {

@@ -49,6 +49,7 @@ Untangling.ConfigEditor = (function() {
             document.getElementById('configGraphGenerator').value = this.gameConfig.graphGeneratorName;
             document.getElementById('configVerticesCount').value = this.gameConfig.verticesCount;
             document.getElementById('configShowDebug').checked = this.gameConfig.showDebugOverlay;
+            document.getElementById('configShowGrid').checked = this.gameConfig.showGrid;
 
             // Тема: вершины
             document.getElementById('themeVertexRadius').value = this.theme.vertex.radius;
@@ -66,6 +67,9 @@ Untangling.ConfigEditor = (function() {
 
             // Тема: фон
             document.getElementById('themeBackgroundColor').value = this.rgbToHex(this.theme.background.color);
+
+            // Тема: сетка
+            document.getElementById('themeGridColor').value = this.rgbToHex(this.theme.grid.color);
         }
 
         /**
@@ -76,6 +80,7 @@ Untangling.ConfigEditor = (function() {
             this.gameConfig.graphGeneratorName = document.getElementById('configGraphGenerator').value;
             this.gameConfig.verticesCount = parseInt(document.getElementById('configVerticesCount').value);
             this.gameConfig.showDebugOverlay = document.getElementById('configShowDebug').checked;
+            this.gameConfig.showGrid = document.getElementById('configShowGrid').checked;
 
             // Обновляем тему: вершины
             const vertexRadius = parseInt(document.getElementById('themeVertexRadius').value);
@@ -97,6 +102,9 @@ Untangling.ConfigEditor = (function() {
 
             // Обновляем тему: фон
             this.theme.background.color = this.hexToRgb(document.getElementById('themeBackgroundColor').value);
+
+            // Обновляем тему: сетка
+            this.theme.grid.color = this.hexToRgb(document.getElementById('themeGridColor').value);
 
             // Уведомляем о изменении конфигурации
             if (this.configChangeCallback) {
