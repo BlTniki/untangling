@@ -69,6 +69,28 @@ Untangling.Renderer = (function() {
         }
 
         /**
+         * Рисует занятые ячейки сетки полупрозрачной заливкой.
+         * @param {Array} occupiedCells — массив { x, y, size, edgeCount } в plane-координатах
+         * @param {Untangling.Scene} scene — сцена для преобразования координат
+         * @param {Object} gridStyle — стиль сетки { color }
+         */
+        drawOccupiedCells(occupiedCells, scene, gridStyle) {
+            this.context.save();
+            this.context.fillStyle = gridStyle.color;
+            this.context.globalAlpha = 0.15;
+
+            occupiedCells.forEach(cell => {
+                const topLeft = scene.PlaneToCanvas(cell.x, cell.y);
+                const bottomRight = scene.PlaneToCanvas(cell.x + cell.size, cell.y + cell.size);
+                const w = bottomRight.x - topLeft.x;
+                const h = bottomRight.y - topLeft.y;
+                this.context.fillRect(topLeft.x, topLeft.y, w, h);
+            });
+
+            this.context.restore();
+        }
+
+        /**
          * Сохраняет текущее состояние контекста
          */
         save() {

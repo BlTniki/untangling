@@ -8,8 +8,8 @@ Untangling.Config = (function() {
         graphGeneratorName: "delaunator", // manual, delaunator
         verticesCount: 20,
         showDebugOverlay: false,
-        showGrid: false,
-        gridCellSize: 0.5
+        showGrid: true,
+        gridCellSize: 0.05
     };
 
     return {

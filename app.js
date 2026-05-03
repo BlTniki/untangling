@@ -23,10 +23,17 @@
             // Рендеринг
             renderer.drawBackground(scene.theme.background);
 
-            // Рисуем сетку (если включена)
+            // Рисуем сетку (если включена) — чисто визуальная функция
             if (Untangling.Config.GameConfig.showGrid && spatialGrid) {
+                // Обновляем содержимое ячеек (рёбра двигаются)
+                spatialGrid.insertEdges(gameState.edges);
+
                 const gridLines = spatialGrid.getGridLines();
                 renderer.drawGrid(gridLines, scene, scene.theme.grid);
+
+                // Подсвечиваем занятые ячейки
+                const occupiedCells = spatialGrid.getOccupiedCells();
+                renderer.drawOccupiedCells(occupiedCells, scene, scene.theme.grid);
             }
 
             // Рисуем рёбра
@@ -34,7 +41,7 @@
                 let planeSegment = edge.toSegment();
                 let startPos = scene.PlaneToCanvas(planeSegment[0][0], planeSegment[0][1]);
                 let endPos = scene.PlaneToCanvas(planeSegment[1][0], planeSegment[1][1]);
-                
+
                 const edgeStyle = gameState.visualState.getEdgeStyle(edge);
                 renderer.drawEdge(startPos, endPos, edgeStyle);
             });
@@ -57,19 +64,12 @@
         console.debug("Init game scene");
         const canvas = document.querySelector('canvas');
 
-        // Создаём spatial grid
-        spatialGrid = new Untangling.SpatialGrid(Untangling.Config.GameConfig.gridCellSize);
-
         const scene = new Untangling.Scene(canvas, Untangling.Theme.DefaultTheme);
 
-        window.onresize = function() {
-            canvas.width = canvas.getBoundingClientRect().width;
-            canvas.height = canvas.getBoundingClientRect().height;
-            // Пересчитываем сетку при изменении размера окна
-            if (spatialGrid) {
-                spatialGrid.rebuild(scene);
-            }
-        }
+        // Создаём spatial grid (только для визуализации)
+        spatialGrid = new Untangling.SpatialGrid(Untangling.Config.GameConfig.gridCellSize);
+        spatialGrid.rebuild(scene);
+
         const renderer = new Untangling.Renderer(canvas);
         const visualState = new Untangling.VisualState(scene.theme);
         console.debug("Game scene, renderer and visual state initiated");
@@ -91,8 +91,14 @@
         debugOverlay.setVisible(Untangling.Config.GameConfig.showDebugOverlay);
         controls.setDebugOverlay(debugOverlay);
 
-        // Первоначальный расчёт сетки
-        spatialGrid.rebuild(scene);
+        window.onresize = function() {
+            canvas.width = canvas.getBoundingClientRect().width;
+            canvas.height = canvas.getBoundingClientRect().height;
+            // Пересчитываем визуальную сетку при изменении размера окна
+            if (spatialGrid) {
+                spatialGrid.rebuild(scene);
+            }
+        }
 
         const loop = buildGameLoop(gameState, scene, renderer, debugOverlay);
 
